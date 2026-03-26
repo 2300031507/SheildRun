@@ -158,6 +158,22 @@ The AI monitors the 30-day rolling average per city zone. Thresholds move with l
 - `Valid Claim = 1` if user is active and moving near work zone
 - `Valid Claim = 0` if user is inactive at home
 
+## Market Crash Resilience – Handling GPS Spoofing & Fraudulent Claims
+During Phase 1, a market crash scenario highlighted the risk of delivery partners manipulating GPS locations to trigger false claims. To address this, our system is designed with a robust multi-layer fraud detection mechanism that goes beyond simple GPS validation.
+
+Instead of relying on a single data source, our platform performs cross-verification using multiple signals to ensure claim authenticity:
+- **GPS & Weather Cross-Validation**: Ensures that the user’s location matches actual environmental conditions from trusted APIs.
+- **Behavioral Analysis**: Detects unusual patterns such as claims only during disruptions or inconsistent activity.
+- **Platform Activity Check**: Validates whether the user was actively working before the disruption occurred.
+- **Sensor Fusion**: Uses accelerometer, gyroscope, and barometer data to detect fake movement patterns.
+- **Network Verification**: Cross-checks location using IP, Wi-Fi, and cellular data.
+- **Device Integrity Checks**: Detects mock location apps and rooted devices.
+- **AI-Based Anomaly Detection**: Flags suspicious claims based on historical behavior and activity trends.
+
+Only when all validation layers are satisfied does the system approve a claim. This ensures that payouts are issued only for genuine income loss, making the platform secure, reliable, and resistant to manipulation.
+
+This design directly addresses the market crash scenario and demonstrates our system’s ability to adapt to real-world risks.
+
 1.  **Layer 1 — GPS Validation**: No payout if the rider has not moved from home during the disruption.
 2.  **Layer 2 — Historical Work Pattern**: Flags unusual activity (e.g., logging in only during a cyclone alert).
 3.  **Layer 3 — Platform Activity Check**: Checks if the rider was online and accepting orders before the disruption.
